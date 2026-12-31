@@ -16,6 +16,12 @@ The general inbox is [info@attestationonline.com](mailto:info@attestationonline.
 
 The source links to [Facebook](https://m.facebook.com/dcs.attestation), [Instagram](https://www.instagram.com/dcsglobalattestation) and [Twitter/X](https://twitter.com/global_dcs). The Instagram link in the old structured data differs from the three visible links. The directory uses the visible profile.
 
+## Live chat
+
+The [contact menu](../components/floating-contact.tsx) lists WhatsApp first. It loads the original site's Tawk.to widget (`5f2119904eb6fc4a189b0f44/default`) only when a visitor chooses **Live chat**. If the widget fails to open, the menu still offers email, WhatsApp and calls to India and the UAE.
+
+The existing Tawk.to account controls agent availability and the offline form. Check the [widget settings](https://help.tawk.to/article/change-how-the-widget-behaves-on-your-site) and confirm who monitors offline messages before launch. The browser test suite simulates the widget locally.
+
 ## Branch reconciliation
 
 The complete postal addresses and channel mappings are in [lib/contacts.ts](../lib/contacts.ts). Display addresses are composed from the structured fields so corrections carry through to the website and structured data.

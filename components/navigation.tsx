@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Globe2, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe2, Mail, MapPin, Menu, Search, X } from "lucide-react";
 import { contacts,tel,wa } from "@/lib/contacts";
 import { routes, countryMenu, menu } from "@/lib/catalog";
 import { matchesQuery, type SearchEntry } from "@/lib/search";
@@ -111,17 +111,4 @@ export function Navigation(){
       <button aria-label={mobile?"Close navigation":"Open navigation"} aria-controls="navigation" aria-expanded={mobile} onClick={()=>{expand(!mobile);toggle("")}} className="icon-btn mobile-toggle">{mobile?<X/>:<Menu/>}</button>
     </div>
   </header>
-}
-
-export function FloatingContact(){
-  const [visible,show]=useState(false);
-  return <aside className="quick-contact" aria-label="Quick contact" onKeyDown={e=>{if(e.key==="Escape")show(false)}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))show(false)}}>
-    <button aria-expanded={visible} className="call-action" onClick={()=>show(!visible)} aria-label="Call DCS">{visible?<X/>:<Phone size={22}/>}</button>
-    {visible && <div className="phones">
-      <strong>Speak to our team</strong>
-      <a href={tel(contacts.india)}><Flag country="IN"/>{contacts.india}</a>
-      <a href={tel(contacts.uae)}><Flag country="AE"/>{contacts.uae}</a>
-    </div>}
-    <a aria-label="Chat on WhatsApp" href={wa(contacts.whatsapp)} target="_blank" rel="noreferrer"><WhatsApp size={32}/></a>
-  </aside>
 }

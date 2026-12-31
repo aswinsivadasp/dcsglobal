@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Navigation, TopBar, FloatingContact } from "@/components/navigation";
+import { Navigation, TopBar } from "@/components/navigation";
+import { FloatingContact } from "@/components/floating-contact";
 import { Footer } from "@/components/footer";
 import { base } from "@/lib/seo";
 import "./globals.css";

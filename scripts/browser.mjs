@@ -35,6 +35,104 @@ async function fit(w){
   const width=await page.evaluate(()=>document.documentElement.scrollWidth);
   assert(width<=w,page.url()+" overflow at "+w+": "+width);
 }
+const chatURL="https://embed.tawk.to/5f2119904eb6fc4a189b0f44/default";
+let requests=0, blockChat=false, delayedChat;
+// Exercise the embed callbacks locally, without starting a real chat session.
+await context.route(/^https?:\/\/(?:[^/]+\.)?tawk\.to\//,async route=>{
+  if(route.request().url()!==chatURL) return route.abort();
+  requests++;
+  if(blockChat) return route.abort("blockedbyclient");
+  if(delayedChat) await delayedChat.promise;
+  return route.fulfill({
+    contentType:"application/javascript",
+    headers:{"Access-Control-Allow-Origin":"*"},
+    body:`{
+      const api=window.Tawk_API;
+      let visible=false, maximized=false;
+      Object.assign(api,{
+        getStatus:()=>"online",
+        isChatMaximized:()=>visible && maximized,
+        showWidget(){visible=true},
+        maximize(){maximized=true;api.onChatMaximized()},
+        minimize(){maximized=false;api.onChatMinimized()},
+        hideWidget(){if(visible){visible=false;api.onChatHidden?.()}}
+      });
+      api.onLoad();
+    }`,
+  });
+});
+const toggle=page.locator('aside.quick-contact button.contact-toggle[aria-controls="contact-options"]');
+const options=page.locator("#contact-options");
+const chat=options.locator("button.live-chat");
+async function openContacts(){
+  await toggle.click();
+  await options.waitFor();
+  assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+  for(const href of ["https://wa.me/919645455581","tel:+919645455504","tel:+971503437297","mailto:info@attestationonline.com"]){
+    assert(await options.locator('a[href="'+href+'"]').isVisible(),href);
+  }
+}
+async function testContacts(){
+  await openContacts();
+  await scan();
+  await page.keyboard.press("Escape");
+  await options.waitFor({state:"hidden"});
+  assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+  await openContacts();
+  await page.locator("main h1").click();
+  await options.waitFor({state:"hidden"});
+  for(let i=0;i<2;i++){
+    await openContacts();
+    assert.equal(requests,i,"Chat should load only on first use");
+    if(i===1){
+      await page.evaluate(()=>window.Tawk_API.onStatusChange("offline"));
+      await chat.filter({hasText:"Leave a message"}).waitFor();
+      await options.getByRole("status").filter({hasText:/team is offline/i}).waitFor();
+    }
+    await chat.click();
+    await page.waitForFunction(()=>window.Tawk_API?.isChatMaximized?.());
+    await toggle.waitFor({state:"hidden"});
+    await page.evaluate(()=>window.Tawk_API.minimize());
+    await toggle.waitFor();
+  }
+  assert.equal(requests,1,"Reopening chat should reuse the widget");
+  assert.equal(await page.locator('script[src="'+chatURL+'"]').count(),1);
+}
+async function testDelayedChat(){
+  await visit("/");
+  await openContacts();
+  // Dismiss the menu before the embed finishes loading.
+  delayedChat=Promise.withResolvers();
+  await Promise.all([page.waitForRequest(chatURL),chat.click()]);
+  await page.keyboard.press("Escape");
+  await options.waitFor({state:"hidden"});
+  delayedChat.resolve();
+  delayedChat=undefined;
+  await page.waitForFunction(()=>!!window.Tawk_API?.isChatMaximized);
+  assert.equal(await page.evaluate(()=>window.Tawk_API.isChatMaximized()),false);
+  await openContacts();
+  await chat.click();
+  await page.waitForFunction(()=>window.Tawk_API.isChatMaximized());
+  await page.evaluate(()=>window.Tawk_API.minimize());
+  await toggle.waitFor();
+}
+async function testBlockedChat(){
+  blockChat=true;
+  const before=requests;
+  await visit("/");
+  await openContacts();
+  await chat.click();
+  await page.locator(".quick-contact [role=status]").filter({hasText:/unavailable/i}).waitFor();
+  assert.equal(requests,before+1,"Expected one blocked widget request on the fresh page");
+  const email=options.locator('a[href="mailto:info@attestationonline.com"]');
+  await email.click({trial:true});
+  await email.focus();
+  const box=await options.boundingBox();
+  const {width,height}=page.viewportSize();
+  assert(box.x>=0 && box.y>=0 && box.x+box.width<=width && box.y+box.height<=height,"Contact options exceed the mobile viewport");
+  await page.keyboard.press("Escape");
+  await options.waitFor({state:"hidden"});
+}
 try{
   await visit("/");
   await scan();
@@ -75,9 +173,7 @@ try{
   await click("dialog[open] .edit");
   assert.equal(await page.locator("dialog[open] select").first().inputValue(),"Power of attorney");
   await page.keyboard.press("Escape");
-  await click(".call-action");
-  assert.equal(await page.locator(".phones a").count(),2);
-  await click(".call-action");
+  await testContacts();
   await page.getByRole("button",{name:"India",exact:true}).click();
   assert.equal(await page.locator(".office").count(),6);
   await page.getByRole("button",{name:"All offices",exact:true}).click();
@@ -85,6 +181,8 @@ try{
   await click(".faq summary");
   assert(await page.locator(".faq details[open] p").isVisible());
   for(const w of [1920,1366,1152,1024,1001,960,821,768,600,428,390,375,360,320])await fit(w);
+  await testDelayedChat();
+  await testBlockedChat();
   await fit(390);
   const mobileToggle=page.locator(".mobile-toggle");
   await mobileToggle.press("Enter");
@@ -160,5 +258,5 @@ try{
   const missing=await context.request.get("/no-such-page");
   assert.equal(missing.status(),404);
   if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
-  else console.log("Chromium checks passed for responsive layouts, WCAG scans, navigation, quotes, search, branch filters, FAQ, forms, redirects and 404.");
+  else console.log("Chromium checks passed for responsive layouts, WCAG scans, navigation, quotes, contact menu, simulated live chat, search, branch filters, FAQ, forms, redirects and 404.");
 }finally{await browser.close()}

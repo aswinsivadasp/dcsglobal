@@ -14,10 +14,9 @@
   .quote-name>span{width:40px;height:40px}
   .quote-bar .btn{padding-inline:17px}
   .service-card,.reviews figure,.office{padding:22px}
-  .quick-contact{right:12px}
-  .quick-contact>button,.quick-contact>a{width:48px;height:48px}
 }
 @media(max-width:1140px){
+  .quick-contact{--size:48px;--edge:12px}
   :root{--pad:4vw}
   .links{gap:1.6vw}
   .nav-controls{gap:7px}
@@ -44,8 +43,6 @@
   .intro{gap:3vw}
   .intro>div>.actions>.btn{font-size:14px;padding-inline:17px}
   .service-layout{gap:3vw}
-  .quick-contact>button,.quick-contact>a{width:44px;height:44px}
-  .quick-contact{gap:9px;right:9px}
   .section-heading .text-link{margin-right:20px}
 }
 @media(max-width:1000px){
@@ -149,12 +146,11 @@
   .faq details p{font-size:15px}
   .news{gap:48px}
   .prose :is(p,li){line-height:1.7}
-  .quick-contact{bottom:16px}
-  .quick-contact>button,.quick-contact>a{width:42px;height:42px;box-shadow:0 3px 8px #08204626}
-  .quick-contact>a svg{width:26px}
-  .quick-contact>button svg{width:19px}
 }
 @media(max-width:580px){
+  .quick-contact{--size:44px;--bottom:max(14px,env(safe-area-inset-bottom))}
+  .contact-toggle svg{width:24px}
+  #contact-options{padding:16px}
   .topbar .bar-branches{display:none}
   .topbar .wrap{justify-content:space-between}
   .topbar a:not(:first-child):not(.bar-branches){padding:0;margin:0;border:none}
@@ -212,8 +208,6 @@
   .intro h1{font-size:33px}
   .intro>div>.actions>.btn{font-size:13px;padding:11px;gap:6px}
   .intro>div>.actions>.btn svg{width:16px}
-  .quick-contact{right:6px}
-  .quick-contact>button,.quick-contact>a{width:39px;height:39px}
 }
 @media(max-width:390px){
   .hero .btn,.intro>div>.actions>.btn{padding-inline:10px;font-size:12px;gap:6px}
@@ -230,6 +224,8 @@
   .quote-bar .control select{font-size:14px}
 }
 @media(max-width:355px){
+  #contact-options a{gap:6px}
+  .contact-calls a,.contact-email{font-size:13px}
   .hero .btn svg,.intro>div>.actions>.btn svg{display:none}
   .topbar a{font-size:10px}
   .nav-controls{gap:2px}
@@ -238,5 +234,5 @@
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
-  .btn:hover,.service-card:hover,.directory-grid a:hover,.quick-contact>a:hover,.quick-contact>button:hover{transform:none}
+  .btn:hover,.service-card:hover,.directory-grid a:hover,.contact-toggle:hover{transform:none}
 }
