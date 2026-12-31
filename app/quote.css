@@ -1,0 +1,38 @@
+.quote-area{position:relative;margin-top:-43px}
+.quote-bar{box-shadow:0 13px 35px #10366513,0 2px 10px #10366508;border:1px solid #e8eef5;background:#fff;border-radius:18px;display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:clamp(14px,1.4vw,24px);padding:27px clamp(24px,2.1vw,36px);align-items:end}
+.quote-name{align-self:center;display:flex;align-items:center;gap:13px;padding-right:clamp(6px,.75vw,18px)}
+.quote-name>span{display:grid;place-items:center;width:45px;height:45px;color:var(--red);background:#ffeff0;border-radius:50%}
+.quote-name h2{font-size:clamp(20px,1.6vw,25px);letter-spacing:-.04em;white-space:nowrap}
+.field{display:grid;gap:8px;font-size:13px;line-height:1.35;font-weight:650;min-width:0;color:#162e50}
+.control{position:relative;display:flex;align-items:center;min-width:0}
+.control>svg{position:absolute;left:14px;color:#526982;pointer-events:none;width:18px;height:18px}
+.control>svg:last-child{left:auto;right:13px;width:16px}
+.control input,.control select,textarea{min-width:0;border:1px solid #d7e0eb;background:#fff;border-radius:8px;font-size:14px;line-height:1.45;font-weight:450;width:100%;height:50px;padding:0 10px 0 42px}
+.control select{appearance:none;padding-right:34px;text-overflow:ellipsis}
+.control :is(input,select):hover{border-color:#8a9fb3}
+.control input::placeholder,.control select:invalid,textarea::placeholder{color:#617084;opacity:1}
+.control option{color:var(--ink)}
+.quote-bar .btn{min-height:50px;padding-inline:22px;font-size:14px}
+.modal{border:none;padding:0;border-radius:20px;box-shadow:var(--shadow);width:min(480px,92vw);max-height:90dvh;color:var(--ink);overscroll-behavior:contain}
+.modal[open]{animation:enter .17s}
+.modal::backdrop{background:#03163091;backdrop-filter:blur(3px)}
+.modal-body{padding:36px}
+.modal h2{font-size:30px;margin:0 24px 22px 0;outline:none}
+.modal .eyebrow{font-size:10px}
+.modal .close{position:absolute;right:14px;top:14px}
+.vertical-form{display:grid;gap:17px}
+.vertical-form .btn{margin-top:6px;width:100%}
+.context{font-size:15px;margin:-10px 0 20px}
+.review{background:var(--soft);margin-bottom:18px;border-radius:8px;padding:14px 16px;font-size:14px}
+.review div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.review div+div{margin-top:8px}
+.review dt{color:var(--muted)}
+.review dd{font-weight:600}
+.field textarea{height:86px;resize:vertical;padding:12px}
+.hint{margin:16px 0;color:var(--muted);font-size:13px}
+.modal .actions .btn{flex:1;font-size:14px;padding-inline:16px}
+.edit{color:var(--navy);margin-top:20px;font-size:14px;text-decoration:underline}
+.search-box{width:min(92vw,610px)}
+.results{max-height:44dvh;overflow:auto}
+.results a{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 6px;font-size:15px}
+.results a:hover{color:var(--red)}

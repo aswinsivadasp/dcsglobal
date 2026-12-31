@@ -1,0 +1,25 @@
+# Photography and brand assets
+
+Both DCS logos are the existing assets from the homepage. The project uses local WebP illustrations generated with the built-in image generation tool. These pictures illustrate services and locations. They do not show actual staff, client records or official documentation.
+
+## public/images/dubai.webp
+
+Use case: ads-marketing. Generate ONE ultra wide cinematic landscape website HERO PHOTO for an international attestation company, 2.6:1 wide horizontal panorama. Photorealistic luxury travel magazine campaign, a seamless shot from a tabletop terrace overlooking sunny Dubai. Beautiful soft directional sunlight, luminous airy pale blue sky with a few wispy white clouds, brilliant color, very crisp details, expensive clean art direction.
+Composition is absolutely critical. LEFT 47% is intentionally EMPTY, almost WHITE soft sky and diffuse white haze down to the plain white marble surface to allow future headline overlay. The ONLY subjects are in the RIGHT HALF. Center-right background: beautiful clearly recognizable modern Dubai skyline at the edge of the calm turquoise bay, tall elegant Burj Khalifa peaking near the top at x=69% with many smaller detailed modern blue glass skyscrapers around it, atmospheric perspective. A small realistic white passenger jet with red tail in the blue sky just to the LEFT of the Burj, x=55%, banking towards upper right. 
+Bottom right foreground: a large lifelike luxury navy-blue pebbled leather Indian passport with authentic gold foil words "पासपोर्ट" "PASSPORT" at top, golden detailed Ashoka lions national emblem at center and "भारत गणराज्य" "REPUBLIC OF INDIA" below, rests diagonally tilted slightly clockwise on a neat stack of elegant ivory diploma documents with fine engraved navy ornamental borders, tiny out-of-focus type, an embossed metallic golden seal with red ribbon tails. A glossy dark fountain pen with gold detailing lies diagonally alongside the documents at the far right. Table surface is white. Passport and documents in razor sharp focus and close to camera, beautiful tactile shadows. Top edge of passport around y=44%, lower edge around y=91%, positioned around x=79%. Lower part of documents can bleed off bottom and right edge. Maintain clear skyline behind. Wide-angle editorial product photography. Nothing in the left half. No hands or people. No design graphics, no signage, no typography over the picture, no company names, no watermark, no lettering except the passport itself.
+
+## public/images/advice.webp
+
+Candid editorial photograph for an international document services company. Bright premium contemporary office, natural sunlight with floor to ceiling windows, subtle Dubai skyline softly blurred in background. Friendly trustworthy professional South Asian woman in her early thirties in a navy blazer over an ivory blouse on the right is consulting with a client and pointing to a paper document at a bright white desk, his out of focus shoulder cropped on left. Natural warm smile while looking at the client. Medium close up, lovely unposed interaction. Polished natural skin, warm sunlit highlights, pale sky blues, whites, navy. No text, no logos. Landscape 3:2 professional photography.
+
+## public/images/certificate.webp
+
+A single luxurious editorial still life for international document authentication. Tight macro composition in bright natural daylight on a pale blue-white desk: a polished dark wood and brass notary stamp in the right third beside a cream white certificate with an intricate navy border and a round embossed gold seal and two flowing crimson ribbons, a beautiful dark blue and gold fountain pen in foreground. Selective focus, rich tactile detail and real reflections. Close cropped, no legible text, no hands, no visible brand, no people. White, deep navy, gold, small vivid red accent, softly blue shadows, clean modern professional photography. Landscape 3:2.
+
+## public/images/study.webp
+
+Travel and education editorial still life, brightly sunlit classical university campus with stately sandstone buildings and tall green trees blurred into a soft pale blue sky behind. Close up of a dark navy blue graduation mortar board with golden tassel resting over a pair of blue bound books, and an ivory rolled university diploma tied with vivid red ribbon on an outdoor stone balustrade. Photorealistic editorial, luxurious textures, airy sunlight. No letters, no people, no logos, no words. Landscape 3:2 photograph.
+
+## public/images/india.webp
+
+A sophisticated high resolution landscape editorial travel photograph of Mumbai at early morning, majestic Gateway of India monument and the Taj Mahal Palace hotel's distinctive terracotta domes set against the city skyline, blue harbor water catching hints of sun, boats. Architectural detail, rich and clear, light blue skies with soft wisps of white clouds. Natural eye level perspective from the water, clean bright daylight and airy warm colours, navy and ivory palette. No overlays, no lettering, no graphics. Landscape 3:2.

@@ -1,0 +1,46 @@
+[
+  {
+    "source": "/index.php",
+    "destination": "/"
+  },
+  {
+    "source": "/services-details/1",
+    "destination": "/services-details/company-formation-services-in-uae"
+  },
+  {
+    "source": "/services-details/2",
+    "destination": "/services-details/pro-services"
+  },
+  {
+    "source": "/services-details/services.php",
+    "destination": "/services"
+  },
+  {
+    "source": "/visa-stamping-details",
+    "destination": "/visa-stamping"
+  },
+  {
+    "source": "/hrd-attestations.php",
+    "destination": "/hrd-attestations"
+  },
+  {
+    "source": "/embassy-attestation.php",
+    "destination": "/embassy-attestation"
+  },
+  {
+    "source": "/visa-stamping.php",
+    "destination": "/visa-stamping"
+  },
+  {
+    "source": "/attestation-of-certificate.php",
+    "destination": "/attestation-of-certificate"
+  },
+  {
+    "source": "/delamination.php",
+    "destination": "/delamination"
+  },
+  {
+    "source": "/news.php",
+    "destination": "/news"
+  }
+]

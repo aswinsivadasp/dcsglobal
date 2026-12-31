@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.audit/
+.tests/
+.npm/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+*.log
+next-env.d.ts
+*.zip
